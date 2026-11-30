@@ -33,37 +33,21 @@
 
 
 // nan handling
-#ifdef NAN
+#ifndef NAN
+#error "NAN is not defined"
+#endif
 
 #define thnan NAN
 #define thisnan std::isnan
 
-#else
-
-#define thnan -9e99
-#define thisnan(number) (number == thnan)
-
+// infinity handling
+#ifndef INFINITY
+#error "INFINITY is not defined"
 #endif
 
-
-// infinity handling
-#ifdef INFINITY
-
-#ifdef THLINUX
 #define thinf INFINITY
 // Linux C isinf() returns -1/0/1, but C++11 isinf() returns bool.
 #define thisinf(number) (std::isinf(number) ? (number < 0 ? -1 : 1) : 0)
-#else
-#define thinf 1e100
-#define thisinf(number) (number >= thinf ? 1 : (number <= -thinf ? -1 : 0))
-#endif
-
-#else
-
-#define thinf 1e100
-#define thisinf(number) (number >= thinf ? 1 : (number <= -thinf ? -1 : 0))
-
-#endif
 
 /**
  * Update double variable if nan.
